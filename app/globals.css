@@ -60,7 +60,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.45; }
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23e9c98d' stroke-opacity='.10' stroke-width='1'%3E%3Cpath d='M32 4 60 32 32 60 4 32Z'/%3E%3Ccircle cx='32' cy='32' r='9'/%3E%3Cpath d='M32 23c-6 4-6 14 0 18 6-4 6-14 0-18Z'/%3E%3C/g%3E%3C/svg%3E");
 }
 .gold-text {
-  background: linear-gradient(100deg, #9a7232 5%, #f3dba0 38%, #c99a4c 55%, #f3dba0 72%, #9a7232 95%);
+  background: linear-gradient(100deg, #c9a24f 5%, #f8e8b8 38%, #dcb464 55%, #f8e8b8 72%, #c9a24f 95%);
   background-size: 220% 100%;
   -webkit-background-clip: text;
   background-clip: text;

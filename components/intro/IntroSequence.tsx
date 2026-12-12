@@ -121,7 +121,7 @@ export default function IntroSequence({ onDone }: { onDone: () => void }) {
               <SplitText
                 as="h1"
                 text={groom.mr}
-                className="gold-text gold-text-anim font-display text-[2.7rem] font-extrabold leading-tight sm:text-7xl"
+                className="font-display text-[2.7rem] font-extrabold leading-tight text-[#f6e2a8] [text-shadow:0_2px_0_rgba(0,0,0,.45),0_0_28px_rgba(233,201,141,.5)] sm:text-7xl"
                 delay={0.2}
               />
               <m.span
@@ -135,7 +135,7 @@ export default function IntroSequence({ onDone }: { onDone: () => void }) {
               <SplitText
                 as="h1"
                 text={bride.mr}
-                className="gold-text gold-text-anim font-display text-[2.7rem] font-extrabold leading-tight sm:text-7xl"
+                className="font-display text-[2.7rem] font-extrabold leading-tight text-[#f6e2a8] [text-shadow:0_2px_0_rgba(0,0,0,.45),0_0_28px_rgba(233,201,141,.5)] sm:text-7xl"
                 delay={2}
               />
               <m.p
