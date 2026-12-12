@@ -109,13 +109,13 @@ export default function IntroSequence({ onDone }: { onDone: () => void }) {
       </AnimatePresence>
 
       {/* storytelling stages */}
-      <div className="absolute inset-0 z-10 flex items-center justify-center px-5">
+      <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center px-5">
         <AnimatePresence mode="wait">
           {stage === "welcome" && <GaneshWelcome key="welcome" />}
           {stage === "couple" && (
             <m.div
               key="couple"
-              className="flex max-w-3xl flex-col items-center text-center"
+              className="pointer-events-auto flex max-w-3xl flex-col items-center text-center"
               exit={{ opacity: 0, transition: { duration: 0.6 } }}
             >
               <SplitText
