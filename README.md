@@ -70,5 +70,5 @@ legacy-static/  the earlier single-page HTML version (kept for reference)
 ## Notes
 
 - Reduced motion is respected (`MotionConfig reducedMotion="user"` + CSS media query).
-- Audio never autoplays; the visitor can skip the intro at any time.
+- Browsers block sound until the visitor interacts, so the music starts on the first tap ("आमंत्रण उघडा") and can be muted with the round button. The intro ends with "प्रवेश करा" (or automatically after ~15 s); `?intro=0` bypasses it.
 - `public/images/og.png` is the Marathi share preview shown when the link is pasted into WhatsApp.

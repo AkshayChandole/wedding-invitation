@@ -49,27 +49,57 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
     }, ms / steps);
   }, []);
 
+  const mutedByUser = useRef(false); // visitor pressed the mute button -> never auto-start again
+  const starting = useRef(false);
+
   const start = useCallback(() => {
     const a = audioRef.current;
-    if (!a || !a.paused) return;
+    if (!a || !a.paused || starting.current) return;
+    starting.current = true;
     a.volume = 0;
     a.play()
       .then(() => {
         setPlaying(true);
         fadeTo(VOLUME, 2500);
       })
-      .catch(() => setPlaying(false));
+      .catch(() => setPlaying(false))
+      .finally(() => {
+        starting.current = false;
+      });
   }, [fadeTo]);
 
   const toggle = useCallback(() => {
     const a = audioRef.current;
     if (!a) return;
-    if (a.paused) start();
-    else {
+    if (a.paused) {
+      mutedByUser.current = false;
+      start();
+    } else {
+      mutedByUser.current = true;
       setPlaying(false);
       fadeTo(0, 500, () => a.pause());
     }
   }, [fadeTo, start]);
+
+  // Browsers block sound until the visitor interacts. So: play on the very first
+  // tap / click / key press anywhere (open button, skip button, anything),
+  // unless they have muted the music themselves.
+  useEffect(() => {
+    const unlock = () => {
+      if (!mutedByUser.current) start();
+      window.removeEventListener("click", unlock);
+      window.removeEventListener("touchend", unlock);
+      window.removeEventListener("keydown", unlock);
+    };
+    window.addEventListener("click", unlock);
+    window.addEventListener("touchend", unlock);
+    window.addEventListener("keydown", unlock);
+    return () => {
+      window.removeEventListener("click", unlock);
+      window.removeEventListener("touchend", unlock);
+      window.removeEventListener("keydown", unlock);
+    };
+  }, [start]);
 
   // Pause when the page is hidden (tab switch / WhatsApp switch), resume if it was playing
   useEffect(() => {

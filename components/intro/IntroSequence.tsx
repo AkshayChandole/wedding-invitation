@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
-import { Heart, SkipForward } from "lucide-react";
+import { Heart } from "lucide-react";
 import PalaceDoors from "./PalaceDoors";
 import PalaceInterior from "./PalaceInterior";
 import GaneshWelcome from "./GaneshWelcome";
@@ -163,16 +163,6 @@ export default function IntroSequence({ onDone }: { onDone: () => void }) {
           )}
         </AnimatePresence>
       </div>
-
-      {/* skip */}
-      <button
-        type="button"
-        onClick={onDone}
-        className="absolute right-3 top-3 z-20 flex min-h-11 items-center gap-1.5 rounded-full border border-champagne/50 bg-black/40 px-4 text-sm text-champagne backdrop-blur transition hover:bg-black/60 sm:right-6 sm:top-6"
-      >
-        <SkipForward size={16} aria-hidden="true" />
-        सोडून द्या
-      </button>
 
       {opened && <MusicControl className="bottom-4 sm:bottom-6" />}
     </m.div>
