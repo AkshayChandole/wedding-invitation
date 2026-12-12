@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, m } from "framer-motion";
 import SectionHeading from "../ui/SectionHeading";
 import Reveal from "../ui/Reveal";
 import { getRemaining, type Remaining } from "@/lib/countdown";
@@ -36,20 +35,13 @@ function Unit({ value, label, max }: { value: number | null; label: string; max:
         </defs>
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <div className="relative h-[2.6rem] overflow-hidden sm:h-[3.4rem]">
-          <AnimatePresence mode="popLayout" initial={false}>
-            <m.span
-              key={shown}
-              className="gold-text block font-display text-[2.1rem] font-extrabold leading-[2.6rem] sm:text-5xl sm:leading-[3.4rem]"
-              initial={{ y: "70%", opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: "-70%", opacity: 0 }}
-              transition={{ duration: 0.35 }}
-            >
-              {shown}
-            </m.span>
-          </AnimatePresence>
-        </div>
+        {/* plain CSS animation (no JS exit animations) so it is reliable in every mobile browser */}
+        <span
+          key={shown}
+          className="digit-in gold-text block font-display text-[2.1rem] font-extrabold leading-[2.6rem] sm:text-5xl sm:leading-[3.4rem]"
+        >
+          {shown}
+        </span>
         <span className="text-sm text-ivory/85 sm:text-lg">{label}</span>
       </div>
     </div>
@@ -63,7 +55,17 @@ export default function Countdown() {
     const tick = () => setR(getRemaining());
     tick();
     const id = window.setInterval(tick, 1000);
-    return () => window.clearInterval(id);
+    // phones pause timers in background tabs / in-app browsers: refresh the moment we come back
+    const onShow = () => tick();
+    document.addEventListener("visibilitychange", onShow);
+    window.addEventListener("pageshow", onShow);
+    window.addEventListener("focus", onShow);
+    return () => {
+      window.clearInterval(id);
+      document.removeEventListener("visibilitychange", onShow);
+      window.removeEventListener("pageshow", onShow);
+      window.removeEventListener("focus", onShow);
+    };
   }, []);
 
   return (
