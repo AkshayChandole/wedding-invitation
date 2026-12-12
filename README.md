@@ -1,6 +1,6 @@
 # Royal Peshwai — Marathi wedding invitation
 
-Cinematic Marathi wedding website for **संकेत पापट ♥ सलोनी संभेराव** · रविवार, २४ जानेवारी २०२७ · संजोग लॉन्स अँड बँक्वेट.
+Cinematic Marathi wedding website for **संकेत पापत ♥ सलोनी संभेराव** · रविवार, २४ जानेवारी २०२७ · संजोग लॉन्स अँड बँक्वेट.
 
 Next.js (App Router) · React · TypeScript · Tailwind CSS v4 · Framer Motion (lazy-loaded) · Lucide · optional Supabase.
 

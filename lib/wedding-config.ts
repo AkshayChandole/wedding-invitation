@@ -29,7 +29,7 @@ export interface GalleryImage {
 }
 
 export const weddingConfig = {
-  groom: { en: "Sanket Papat", mr: "संकेत पापट", first: "संकेत" },
+  groom: { en: "Sanket Papat", mr: "संकेत पापत", first: "संकेत" },
   bride: { en: "Saloni Sambherao", mr: "सलोनी संभेराव", first: "सलोनी" },
 
   /** Wedding day. `time` = muhurat time as "HH:mm" (24h). Leave null until known:
@@ -57,7 +57,7 @@ export const weddingConfig = {
 
   /** Family details are optional – shown on the invitation only if filled in. */
   families: {
-    groom: null as string | null, // e.g. "श्री. ... व सौ. ... पापट"
+    groom: null as string | null, // e.g. "श्री. ... व सौ. ... पापत"
     bride: null as string | null,
   },
 
