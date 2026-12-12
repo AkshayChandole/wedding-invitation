@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  --color-maroon: #4b101c;
+  --color-burgundy: #541321;
+  --color-gold: #b58a45;
+  --color-champagne: #e9c98d;
+  --color-ivory: #f5ebdd;
+  --color-parchment: #e9ddc7;
+  --color-peacock: #174a3c;
+  --color-brown: #281b19;
+  --color-haldi: #d9a21b;
+
+  --font-display: var(--font-noto), "Noto Serif Devanagari", serif;
+  --font-deco: var(--font-tiro), "Tiro Devanagari Marathi", serif;
+  --font-body: var(--font-mukta), "Mukta", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  background: var(--color-ivory);
+  color: var(--color-brown);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8; /* generous line-height suits Devanagari matras */
+  overflow-x: hidden;
+}
+body.intro-lock { overflow: hidden; }
+/* slide-in reveals start offset sideways; clip so they never create horizontal scroll */
+main { overflow-x: clip; }
+h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.45; }
+:focus-visible { outline: 3px solid var(--color-champagne); outline-offset: 3px; border-radius: 4px; }
+::selection { background: var(--color-gold); color: #fff; }
+
+/* ---------- Textures ---------- */
+.parchment {
+  background-color: var(--color-parchment);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .26 0 0 0 0 .1 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 50% 0%, #f3e8d2 0%, transparent 70%),
+    radial-gradient(ellipse at 50% 100%, #d9c8a6 0%, transparent 70%);
+}
+.ivory-bg {
+  background-color: var(--color-ivory);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .3 0 0 0 0 .15 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* Paithani-inspired diamond border strip */
+.paithani {
+  height: 14px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='14' viewBox='0 0 34 14'%3E%3Cpath d='M17 1 25 7 17 13 9 7Z' fill='none' stroke='%23b58a45' stroke-width='1.2'/%3E%3Ccircle cx='17' cy='7' r='1.7' fill='%23b58a45'/%3E%3Cpath d='M0 7h9M25 7h9' stroke='%23b58a45' stroke-width='1'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: center;
+}
+/* Subtle paisley / jali lattice used on dark sections */
+.lattice {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23e9c98d' stroke-opacity='.10' stroke-width='1'%3E%3Cpath d='M32 4 60 32 32 60 4 32Z'/%3E%3Ccircle cx='32' cy='32' r='9'/%3E%3Cpath d='M32 23c-6 4-6 14 0 18 6-4 6-14 0-18Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+.gold-text {
+  background: linear-gradient(100deg, #9a7232 5%, #f3dba0 38%, #c99a4c 55%, #f3dba0 72%, #9a7232 95%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  /* Devanagari matras sit above/below the line box; without this padding the
+     clipped gradient background cuts them off (संकेत -> सकत). */
+  padding-block: 0.3em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.gold-text-anim { animation: sheen 7s linear infinite; }
+@keyframes sheen { to { background-position: -220% 0; } }
+
+/* ---------- Floating gold dust (CSS-only, transform/opacity only) ---------- */
+.dust { position: absolute; border-radius: 50%; pointer-events: none; will-change: transform, opacity;
+  background: radial-gradient(circle, #fff2c4 0%, #e9c98d 45%, transparent 70%);
+  animation: dust-float var(--dur, 12s) linear var(--delay, 0s) infinite; opacity: 0; }
+@keyframes dust-float {
+  0% { transform: translate3d(0, 20px, 0) scale(.6); opacity: 0; }
+  15% { opacity: .9; }
+  85% { opacity: .6; }
+  100% { transform: translate3d(var(--dx, 20px), -110vh, 0) scale(1); opacity: 0; }
+}
+
+@keyframes flame {
+  0%, 100% { transform: scale(1, 1) rotate(-2deg); }
+  50% { transform: scale(.92, 1.08) rotate(2deg); }
+}
+@keyframes glow-pulse { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+@keyframes scroll-cue { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(12px); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  .dust { display: none; }
+}

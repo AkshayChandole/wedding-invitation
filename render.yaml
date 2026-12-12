@@ -1,0 +1,18 @@
+# Render Blueprint – https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: wedding-invitation
+    runtime: node
+    plan: starter            # use "free" to try it out (sleeps after ~15 min idle)
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: NEXT_PUBLIC_SITE_URL
+        sync: false          # set to your final URL in the Render dashboard, then redeploy
+      - key: NEXT_PUBLIC_SUPABASE_URL
+        sync: false          # optional
+      - key: NEXT_PUBLIC_SUPABASE_ANON_KEY
+        sync: false          # optional

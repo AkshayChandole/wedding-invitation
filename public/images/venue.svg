@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1000" width="1200" height="1000">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b101c"/><stop offset=".55" stop-color="#b3652a"/><stop offset="1" stop-color="#f2c98a"/></linearGradient>
+    <linearGradient id="lawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6a4f"/><stop offset="1" stop-color="#0f2f24"/></linearGradient>
+    <linearGradient id="gV" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e2a8"/><stop offset="1" stop-color="#8a6325"/></linearGradient>
+  </defs>
+  <rect width="1200" height="1000" fill="url(#sky)"/>
+  <circle cx="600" cy="520" r="360" fill="#ffe3a1" opacity=".25"/>
+  <g fill="#3a0f18" stroke="url(#gV)" stroke-width="3">
+    <path d="M200 700V420l40-40h720l40 40v280Z"/><path d="M260 700V470h680v230Z" fill="#2a0a10"/>
+    <path d="M300 700V540c0-40 30-60 50-70 20 10 50 30 50 70v160Z" fill="#f2c066" opacity=".85"/><path d="M420 700V540c0-40 30-60 50-70 20 10 50 30 50 70v160Z" fill="#f2c066" opacity=".85"/><path d="M540 700V540c0-40 30-60 50-70 20 10 50 30 50 70v160Z" fill="#f2c066" opacity=".85"/><path d="M660 700V540c0-40 30-60 50-70 20 10 50 30 50 70v160Z" fill="#f2c066" opacity=".85"/><path d="M780 700V540c0-40 30-60 50-70 20 10 50 30 50 70v160Z" fill="#f2c066" opacity=".85"/>
+    <path d="M520 380l80-110 80 110Z"/><path d="M590 270l10-40 10 40Z"/>
+  </g>
+  <rect y="700" width="1200" height="300" fill="url(#lawn)"/>
+  <g stroke="#ffe3a1" stroke-width="2" fill="none" opacity=".8"><path d="M0 120Q300 220 600 120T1200 120"/></g>
+  <circle cx="40" cy="150" r="6" fill="#fff3c0"/><circle cx="120" cy="173.21654618158854" r="6" fill="#fff3c0"/><circle cx="200" cy="173.9897664729961" r="6" fill="#fff3c0"/><circle cx="280" cy="172.2111163332276" r="6" fill="#fff3c0"/><circle cx="360" cy="148.59902055773807" r="6" fill="#fff3c0"/><circle cx="440" cy="137.83674011260973" r="6" fill="#fff3c0"/><circle cx="520" cy="126.09204938793982" r="6" fill="#fff3c0"/><circle cx="600" cy="140.8496006910643" r="6" fill="#fff3c0"/><circle cx="680" cy="152.79718091641186" r="6" fill="#fff3c0"/><circle cx="760" cy="175.0480287323797" r="6" fill="#fff3c0"/><circle cx="840" cy="173.74459791896118" r="6" fill="#fff3c0"/><circle cx="920" cy="170.0380126294023" r="6" fill="#fff3c0"/><circle cx="1000" cy="145.81615725064844" r="6" fill="#fff3c0"/><circle cx="1080" cy="136.1321647419443" r="6" fill="#fff3c0"/><circle cx="1160" cy="126.49973450036839" r="6" fill="#fff3c0"/><circle cx="1240" cy="143.12224996798955" r="6" fill="#fff3c0"/>
+  <rect x="470" y="760" width="260" height="190" fill="none" stroke="#e9c98d" stroke-opacity=".6"/>
+  <text x="600" y="900" text-anchor="middle" font-family="serif" font-size="46" fill="#e9c98d" opacity=".9">विवाहस्थळाचे छायाचित्र येथे येईल</text>
+</svg>

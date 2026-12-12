@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+  <linearGradient id="bg7" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0b04a"/><stop offset="1" stop-color="#a8701a"/></linearGradient>
+  <linearGradient id="g7" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e2a8"/><stop offset=".5" stop-color="#b58a45"/><stop offset="1" stop-color="#7a5a22"/></linearGradient>
+  <filter id="n7"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 .9 0 0 0 0 .7 0 0 0 .07 0"/></filter></defs>
+  <rect width="800" height="600" fill="url(#bg7)"/>
+  <rect width="800" height="600" filter="url(#n7)"/>
+  <rect x="40" y="24" width="720" height="552" fill="none" stroke="#e9c98d" stroke-opacity=".6"/>
+  <rect x="56.00000000000001" y="33" width="688" height="534" fill="none" stroke="#e9c98d" stroke-opacity=".3"/>
+  
+  <g transform="translate(400 290) scale(2.727272727272727)">
+    <path d="M0-40C-9-26-11-16 0-4 11-16 9-26 0-40Z" fill="#ffd36b"/>
+    <path d="M-34 6h68c0 20-14 32-34 32S-34 26-34 6Z" fill="url(#g7)"/><path d="M-40 6c0-4 5-6 10-6h60c5 0 10 2 10 6Z" fill="url(#g7)"/></g>
+  <text x="400" y="516" text-anchor="middle" font-family="serif" font-size="40" fill="#4b101c" opacity=".85">छायाचित्र येथे येईल</text>
+</svg>

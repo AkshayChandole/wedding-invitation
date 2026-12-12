@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>शुभविवाह आमंत्रण</title>
+  <meta name="theme-color" content="#2a0509">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600;700;800&family=Tiro+Devanagari+Marathi:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div id="progress" aria-hidden="true"></div>
+
+  <!-- Curtain cover -->
+  <section id="cover" class="cover">
+    <div class="curtain l"></div>
+    <div class="curtain r"></div>
+    <div class="seal-wrap">
+      <div class="cover-mandala" data-mandala="cover" aria-hidden="true"></div>
+      <p class="shloka">॥ श्री गणेशाय नमः ॥</p>
+      <div class="om" aria-hidden="true">ॐ</div>
+      <h1 class="cover-title gold-text">शुभविवाह</h1>
+      <p class="cover-sub">आमंत्रण पत्रिका</p>
+      <button id="openBtn" class="seal"><span>निमंत्रण<br>उघडा</span></button>
+      <p class="hint">♪ संगीतासह अनुभव घ्या</p>
+    </div>
+  </section>
+
+  <button id="musicBtn" class="music-btn" aria-label="संगीत चालू/बंद" hidden>
+    <i></i><i></i><i></i><i></i>
+  </button>
+
+  <main id="invite" hidden>
+
+    <!-- HERO -->
+    <header class="hero" id="hero">
+      <div class="toran" id="toran" aria-hidden="true"></div>
+      <div class="mandala-bg" data-mandala="hero" data-parallax aria-hidden="true"></div>
+      <div class="diya left" aria-hidden="true"><b></b><i></i></div>
+      <div class="diya right" aria-hidden="true"><b></b><i></i></div>
+
+      <div class="hero-inner">
+        <p class="shloka" data-reveal="blur">॥ श्री गणेशाय नमः ॥</p>
+        <p class="lead" data-reveal="blur" style="--d:.3s">आमच्या कुटुंबातील मंगल कार्याचे आपणांस सप्रेम निमंत्रण</p>
+        <h2 class="names" aria-label="संकेत पापट आणि सलोनी संभेराव">
+          <span class="name gold-text" data-split>संकेत पापट</span>
+          <span class="amp" data-reveal="zoom" style="--d:1.6s"><em>❦</em><small>आणि</small><em>❦</em></span>
+          <span class="name gold-text" data-split data-delay="1.8">सलोनी संभेराव</span>
+        </h2>
+        <p class="date-line shimmer" id="dateLine" data-reveal="up" style="--d:3s"></p>
+        <div class="scroll-cue" data-reveal="up" style="--d:3.6s"><span>खाली स्क्रोल करा</span><i></i></div>
+      </div>
+    </header>
+
+    <section class="block invite-text">
+      <h3 class="title gold-text" data-reveal="up">आमंत्रण</h3>
+      <div class="divider" data-reveal="draw"><span></span><em>✦</em><span></span></div>
+      <p class="text" data-reveal="blur">
+        चि. संकेत पापट आणि चि. सौ. कां. सलोनी संभेराव यांचा शुभविवाह
+        सोहळा रविवार, २४ जानेवारी २०२७ रोजी संजोग लॉन्स आणि बँक्वेट येथे
+        संपन्न होणार आहे.
+      </p>
+      <p class="text" data-reveal="blur" style="--d:.25s">
+        या मंगल प्रसंगी आपण सहकुटुंब उपस्थित राहून
+        वधू-वरांना आशीर्वाद द्यावेत, ही नम्र विनंती.
+      </p>
+    </section>
+
+    <section class="block">
+      <h3 class="title gold-text" data-reveal="up">शुभमुहूर्तापर्यंत</h3>
+      <div class="divider" data-reveal="draw"><span></span><em>✦</em><span></span></div>
+      <div class="rings" id="rings">
+        <div class="ring" data-reveal="zoom" style="--d:.0s"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="44"/><circle class="fg" id="r-d" cx="50" cy="50" r="44"/></svg><b id="cd-d">0</b><small>दिवस</small></div>
+        <div class="ring" data-reveal="zoom" style="--d:.15s"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="44"/><circle class="fg" id="r-h" cx="50" cy="50" r="44"/></svg><b id="cd-h">0</b><small>तास</small></div>
+        <div class="ring" data-reveal="zoom" style="--d:.3s"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="44"/><circle class="fg" id="r-m" cx="50" cy="50" r="44"/></svg><b id="cd-m">0</b><small>मिनिटे</small></div>
+        <div class="ring" data-reveal="zoom" style="--d:.45s"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="44"/><circle class="fg" id="r-s" cx="50" cy="50" r="44"/></svg><b id="cd-s">0</b><small>सेकंद</small></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h3 class="title gold-text" data-reveal="up">कार्यक्रम</h3>
+      <div class="divider" data-reveal="draw"><span></span><em>✦</em><span></span></div>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+
+    <section class="block venue">
+      <h3 class="title gold-text" data-reveal="up">स्थळ</h3>
+      <div class="divider" data-reveal="draw"><span></span><em>✦</em><span></span></div>
+      <div class="pin" data-reveal="zoom" aria-hidden="true"><i></i><u></u><u></u></div>
+      <p class="venue-name gold-text" id="venueName" data-reveal="up"></p>
+      <p class="text" id="venueAddr" data-reveal="up" style="--d:.15s"></p>
+      <a id="mapBtn" class="btn btn-gold" target="_blank" rel="noopener" data-reveal="up" style="--d:.3s">नकाशा पहा</a>
+    </section>
+
+    <section class="block finale" id="finale">
+      <div class="lanterns" id="lanterns" aria-hidden="true"></div>
+      <h3 class="title gold-text" data-reveal="up">उपस्थिती कळवा</h3>
+      <div class="divider" data-reveal="draw"><span></span><em>✦</em><span></span></div>
+      <p class="text" data-reveal="blur">आपली उपस्थिती आम्हांस आनंद देईल. कृपया आधी कळवावे.</p>
+      <a id="rsvpBtn" class="btn btn-green" target="_blank" rel="noopener" data-reveal="zoom" style="--d:.2s">WhatsApp वर कळवा</a>
+      <p class="shloka final-shloka" data-reveal="blur" style="--d:.4s">॥ शुभं भवतु ॥</p>
+      <p class="text" data-reveal="up" style="--d:.5s">आपले नम्र<br><b class="gold-text" id="family"></b></p>
+    </section>
+  </main>
+
+  <script src="music.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
